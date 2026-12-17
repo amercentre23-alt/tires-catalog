@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز عامر الزيادة | كتالوج الإطارات والمقاسات</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #181a1f;
+      --muted: #5d6470;
+      --brand: #c8102e;
+      --ok-bg: #e8f7ee;
+      --ok-tx: #146c38;
+      --req-bg: #fff4e5;
+      --req-tx: #9a5700;
+      --line: #e4e7ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: #14161a;
+      color: #fff;
+      padding: 18px 16px;
+      border-bottom: 4px solid var(--brand);
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 14px; }
+    header .wrap { padding: 0; }
+    h1 { margin: 0 0 4px; font-size: 1.2rem; }
+    .sub { margin: 0; color: #d0d5dd; font-size: 0.9rem; }
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      margin-bottom: 10px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+      font-weight: 600;
+    }
+    .origin-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .list { display: grid; gap: 10px; }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { font-size: 0.8rem; color: var(--brand); font-weight: 700; }
+    .size { font-size: 1.08rem; font-weight: 700; direction: ltr; display: inline-block; }
+    .meta { font-size: 0.85rem; color: var(--muted); }
+    .actions { display: flex; align-items: center; gap: 8px; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .ok { background: var(--ok-bg); color: var(--ok-tx); }
+    .req { background: var(--req-bg); color: var(--req-tx); }
+    .wa {
+      background: #1d9f53;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .empty {
+      background: var(--card);
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 18px;
+      padding: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--brand); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>مركز عامر الزيادة للإطارات والجنطات والزيوت</h1>
+      <p class="sub">الوكيل المعتمد لإطارات كومهو الكورية (KUMHO TIRES) في محافظة الزرقاء – شارع المصفاة، بجانب الفوريكي للسيراميك</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <input id="q" class="search-box" type="search" placeholder="ابحث بالمقاس (مثل 205/55) أو الماركة أو بلد المنشأ (كوري، ياباني، أوروبي...)" />
+    <div id="tabs" class="tabs"></div>
+    <p id="originNote" class="origin-note"></p>
+    <div id="list" class="list"></div>
+
+    <footer>
+      <div>البيع وفق نظام الفوترة الوطني • توثيق المشتريات عبر كرت الصيانة الإلكتروني «كارسير» • تعبئة هواء النيتروجين (المركز الوحيد في الزرقاء).</div>
+      <div style="margin-top:6px;">
+        <a href="https://goo.gl" target="_blank" rel="noopener">افتح الموقع على خرائط Google</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const WHATSAPP_NUMBER = "962796213274";
+    const SHEET_CSV_URL = "";
+
+    const BRANDS = [
+      { key: "الكل", label: "الكل", origin: "" },
+      { key: "KUMHO TIRES", label: "KUMHO TIRES (كوري)", origin: "كوري" },
+      { key: "MARSHAL", label: "MARSHAL (كوري)", origin: "كوري" },
+      { key: "NEXEN", label: "NEXEN (كوري)", origin: "كوري" },
+      { key: "ZETUM", label: "Zetum (كوري)", origin: "كوري" },
+      { key: "MICHELIN", label: "MICHELIN (أوروبي)", origin: "أوروبي" },
+      { key: "GOODYEAR", label: "GOODYEAR (أوروبي)", origin: "أوروبي" },
+      { key: "SAVA + FULDA", label: "SAVA + FULDA (أوروبي)", origin: "أوروبي" },
+      { key: "DUNLOP", label: "Dunlop (ياباني)", origin: "ياباني" },
+      { key: "TOYO", label: "TOYO (ياباني)", origin: "ياباني" },
+      { key: "YOKOHAMA", label: "Yokohama (ياباني)", origin: "ياباني" },
+      { key: "ARMSTRONG", label: "ARMSTRONG (تايلندي)", origin: "تايلندي" },
+      { key: "ATLANDER", label: "ATLANDER (تايلندي)", origin: "تايلندي" },
+      { key: "LANDSPIDER", label: "Landspider (تايلندي)", origin: "تايلندي" },
+      { key: "LINGLONG", label: "LINGLONG (تايلندي)", origin: "تايلندي" },
+      { key: "NEOTERRA", label: "NEOTERRA (تايلندي)", origin: "تايلندي" },
+      { key: "TRAZANO", label: "TRAZANO (تايلندي)", origin: "تايلندي" },
+      { key: "ACCELERA", label: "Accelera (إندونيسي)", origin: "إندونيسي" },
+      { key: "DELIUM", label: "DELIUM (إندونيسي)", origin: "إندونيسي" },
+      { key: "MAXTREK", label: "MAXTREK (ماليزي)", origin: "ماليزي" },
+      { key: "APLUS", label: "APLUS (فيتنامي)", origin: "فيتنامي" },
+      { key: "JK + APOLLO", label: "JK + APOLLO (هندي)", origin: "هندي" },
+      { key: "IRIS", label: "IRIS (جزائري)", origin: "جزائري" },
+      { key: "إطارات صينية", label: "إطارات صينية (جميع القياسات)", origin: "صيني" },
+      { key: "إطارات شحن", label: "إطارات شحن", origin: "متعدد" }
+    ];
+
+    const ORIGIN_MAP = Object.fromEntries(BRANDS.map(b => [b.key.toUpperCase(), b.origin]));
+
+    let items = [
+      { brand: "KUMHO TIRES", origin: "كوري", pattern: "ECSTA PS71", size: "245/40 ZR19 XL", vehicle: "98Y", status: "متوفر" },
+      { brand: "KUMHO TIRES", origin: "كوري", pattern: "ECSTA SPORT PS72", size: "225/45 R18", vehicle: "91Y • EV", status: "متوفر" },
+      { brand: "KUMHO TIRES", origin: "كوري", pattern: "Majesty 9 SOLUS TA91", size: "235/45 R18", vehicle: "94V", status: "متوفر" },
+      { brand: "KUMHO TIRES", origin: "كوري", pattern: "ECSTA PS71", size: "225/50 ZR17 XL", vehicle: "98Y", status: "متوفر" },
+      { brand: "KUMHO TIRES", origin: "كوري", pattern: "SOLUS TA31", size: "215/55 R17", vehicle: "94V", status: "متوفر" },
+      { brand: "KUMHO TIRES", origin: "كوري", pattern: "CRUGEN HP71", size: "225/60 R17", vehicle: "99H • دفع رباعي", status: "متوفر" },
+      { brand: "KUMHO TIRES", origin: "كوري", pattern: "ECSTA PS71 EV", size: "205/55 R16", vehicle: "91V • EV", status: "متوفر" },
+      { brand: "KUMHO TIRES", origin: "كوري", pattern: "SOLUS TA31", size: "205/55 R16", vehicle: "91H", status: "متوفر" },
+      { brand: "KUMHO TIRES", origin: "كوري", pattern: "SOLUS TA21", size: "195/65 R15", vehicle: "91H", status: "متوفر" },
+      { brand: "GOODYEAR", origin: "أوروبي", pattern: "EfficientGrip Performance", size: "215/55 R17", vehicle: "94V", status: "متوفر" }
+    ];
+
+    let activeBrand = "الكل";
+    const tabsEl = document.getElementById("tabs");
+    const listEl = document.getElementById("list");
+    const originNoteEl = document.getElementById("originNote");
+    const qEl = document.getElementById("q");
+
+    function norm(s) {
+      return String(s || "").toLowerCase().replace(/\s+/g, "");
+    }
+
+    function parseCsvLine(line) {
+      const out = [];
+      let cur = "", inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else { inQuotes = !inQuotes; }
+        } else if (ch === "," && !inQuotes) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    async function loadSheet() {
+      if (!SHEET_CSV_URL) return;
+      try {
+        const res = await fetch(SHEET_CSV_URL);
+        if (!res.ok) return;
+        const text = await res.text();
+        const rows = text.split(/\r?\n/).filter(Boolean).map(parseCsvLine);
+        if (rows.length < 2) return;
+        const head = rows[0].map(h => h.toLowerCase());
+        const idx = name => head.indexOf(name);
+        const parsed = rows.slice(1).map(r => {
+          const brand = r[idx("brand")] || "";
+          const originCol = idx("origin");
+          const origin = (originCol >= 0 ? r[originCol] : "") || ORIGIN_MAP[brand.toUpperCase()] || "";
+          return {
+            brand,
+            origin,
+            pattern: r[idx("pattern")] || "",
+            size: r[idx("size")] || "",
+            vehicle: r[idx("vehicle")] || "",
+            status: r[idx("status")] || "متوفر"
+          };
+        }).filter(x => x.brand && x.size);
+        if (parsed.length) {
+          items = parsed;
+          renderTabs();
+          renderList();
+        }
+      } catch (_) {}
+    }
+
+    function renderTabs() {
+      const known = new Set(BRANDS.map(b => b.key.toUpperCase()));
+      const extra = [...new Set(items.map(i => i.brand))]
+        .filter(b => !known.has(b.toUpperCase()))
+        .map(b => ({ key: b, label: b, origin: "" }));
+      const allBrands = [...BRANDS, ...extra];
+      tabsEl.innerHTML = "";
+      allBrands.forEach(b => {
+        const btn = document.createElement("button");
+
