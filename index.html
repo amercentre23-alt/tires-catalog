@@ -49,9 +49,10 @@ footer a{color:#c8102e;font-weight:700;text-decoration:none}
 </footer>
 </main>
 <script>
-const WA="962796213274",CSV="";
+const CSV="";
+const WA_BASE="https://wa.me";
 const BRANDS=[
-  ["الكل","الكل",""],
+["الكل","الكل",""],
 ["KUMHO TIRES","KUMHO TIRES (كوري)","كوري"],
 ["MARSHAL","MARSHAL (كوري)","كوري"],
 ["NEXEN","NEXEN (كوري)","كوري"],
@@ -111,15 +112,14 @@ const out=items.filter(x=>(cur==="الكل"||x.brand.toUpperCase()===cur.toUpper
 if(!out.length){
 const t=q.value||(meta?meta[1]:cur);
 const m=encodeURIComponent("مرحباً، أستفسر عن توفر وسعر إطارات: "+t);
-list.innerHTML=`<div class="empty"><div>تتوفر لدينا مقاسات ${t} أو يمكننا تأكيد التوفر وتوفيرها لك فوراً.</div><div style="margin-top:10px"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/962796213274?text=
-${m}">اسأل عن المقاس على واتساب</a></div></div>`;
+list.innerHTML=`<div class="empty"><div>تتوفر لدينا مقاسات ${t} أو يمكننا تأكيد التوفر وتوفيرها لك فوراً.</div><div style="margin-top:10px"><a class="wa" target="_blank" rel="noopener" href="${WA_BASE+m}">اسأل عن المقاس على واتساب</a></div></div>`;
 return;
 }
 list.innerHTML=out.map(x=>{
 const ok=x.status.includes("متوفر")&&!x.status.includes("طلب");
 const o=x.origin?` (${x.origin})`:"";
 const m=encodeURIComponent(`مرحباً، أستفسر عن سعر وتوفر ${x.brand}${o} ${x.pattern} مقاس ${x.size}`);
-return `<div class="item"><div><div class="brand">${x.brand}${o} ${x.pattern?"• "+x.pattern:""}</div><div class="size">${x.size}</div>${x.vehicle?`<div class="meta">${x.vehicle}</div>`:""}</div><div class="act"><span class="badge ${ok?"ok":"req"}">${x.status}</span><a class="wa" target="_blank" rel="noopener" href="https://wa.me/962796213274?text=${m}">اسأل عن السعر</a></div></div>`;
+return `<div class="item"><div><div class="brand">${x.brand}${o} ${x.pattern?"• "+x.pattern:""}</div><div class="size">${x.size}</div>${x.vehicle?`<div class="meta">${x.vehicle}</div>`:""}</div><div class="act"><span class="badge ${ok?"ok":"req"}">${x.status}</span><a class="wa" target="_blank" rel="noopener" href="${WA_BASE+m}">اسأل عن السعر</a></div></div>`;
 }).join("");
 }
 if(CSV){
