@@ -45,12 +45,17 @@ footer a{color:#c8102e;font-weight:700;text-decoration:none}
 <div id="list" class="list"></div>
 <footer>
 <div>البيع وفق نظام الفوترة الوطني • توثيق المشتريات عبر كرت الصيانة الإلكتروني «كارسير» • تعبئة هواء النيتروجين (المركز الوحيد في الزرقاء).</div>
-<div style="margin-top:6px"><a href="https://goo.gl" target="_blank" rel="noopener">افتح الموقع على خرائط Google</a></div>
+<div style="margin-top:6px"><a id="mapLink" target="_blank" rel="noopener">افتح الموقع على خرائط Google</a></div>
 </footer>
 </main>
 <script>
 const CSV="";
-const WA_BASE="https://wa.me";
+const WA_NUM="962796213274";
+const MAP_ID="VdkrmCyhKP7YEkhY6";
+document.getElementById("mapLink").href="https://"+"maps.app.goo.gl/"+MAP_ID;
+function waUrl(msg){
+  return "https://"+"wa.me/"+WA_NUM+"?text="+encodeURIComponent(msg);
+}
 const BRANDS=[
 ["الكل","الكل",""],
 ["KUMHO TIRES","KUMHO TIRES (كوري)","كوري"],
@@ -106,20 +111,20 @@ tabs.appendChild(btn);
 }
 function drawList(){
 const meta=BRANDS.find(b=>b[0]===cur);
-note.textContent=meta&&meta[0]!=="الكل"&&meta[2]?`القسم: ${meta[0]} — المنشأ: ${meta[2]}`:"";
+note.textContent=meta&&meta[0]!=="الكل"&&meta[2]?"القسم: "+meta[0]+" — المنشأ: "+meta[2]:"";
 const s=norm(q.value);
 const out=items.filter(x=>(cur==="الكل"||x.brand.toUpperCase()===cur.toUpperCase())&&(!s||norm(x.brand+x.origin+x.pattern+x.size+x.vehicle).includes(s)));
 if(!out.length){
 const t=q.value||(meta?meta[1]:cur);
-const m=encodeURIComponent("مرحباً، أستفسر عن توفر وسعر إطارات: "+t);
-list.innerHTML=`<div class="empty"><div>تتوفر لدينا مقاسات ${t} أو يمكننا تأكيد التوفر وتوفيرها لك فوراً.</div><div style="margin-top:10px"><a class="wa" target="_blank" rel="noopener" href="${WA_BASE+m}">اسأل عن المقاس على واتساب</a></div></div>`;
+const href=waUrl("مرحباً، أستفسر عن توفر وسعر إطارات: "+t);
+list.innerHTML='<div class="empty"><div>تتوفر لدينا مقاسات '+t+' أو يمكننا تأكيد التوفر وتوفيرها لك فوراً.</div><div style="margin-top:10px"><a class="wa" target="_blank" rel="noopener" href="'+href+'">اسأل عن المقاس على واتساب</a></div></div>';
 return;
 }
 list.innerHTML=out.map(x=>{
 const ok=x.status.includes("متوفر")&&!x.status.includes("طلب");
-const o=x.origin?` (${x.origin})`:"";
-const m=encodeURIComponent(`مرحباً، أستفسر عن سعر وتوفر ${x.brand}${o} ${x.pattern} مقاس ${x.size}`);
-return `<div class="item"><div><div class="brand">${x.brand}${o} ${x.pattern?"• "+x.pattern:""}</div><div class="size">${x.size}</div>${x.vehicle?`<div class="meta">${x.vehicle}</div>`:""}</div><div class="act"><span class="badge ${ok?"ok":"req"}">${x.status}</span><a class="wa" target="_blank" rel="noopener" href="${WA_BASE+m}">اسأل عن السعر</a></div></div>`;
+const o=x.origin?" ("+x.origin+")":"";
+const href=waUrl("مرحباً، أستفسر عن سعر وتوفر "+x.brand+o+" "+x.pattern+" مقاس "+x.size);
+return '<div class="item"><div><div class="brand">'+x.brand+o+(x.pattern?" • "+x.pattern:"")+'</div><div class="size">'+x.size+'</div>'+(x.vehicle?'<div class="meta">'+x.vehicle+'</div>':"")+'</div><div class="act"><span class="badge '+(ok?"ok":"req")+'">'+x.status+'</span><a class="wa" target="_blank" rel="noopener" href="'+href+'">اسأل عن السعر</a></div></div>';
 }).join("");
 }
 if(CSV){
