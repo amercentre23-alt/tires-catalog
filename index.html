@@ -36,7 +36,9 @@ h1{margin:0 0 4px;font-size:1.2rem}
 .ca{display:flex;align-items:center;gap:8px}
 .bg{background:#e8f7ee;color:#146c38;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:700}
 .wa{background:#1d9f53;color:#fff;text-decoration:none;padding:7px 11px;border-radius:8px;font-size:.82rem;font-weight:700;display:inline-block}
-.em{border:1px dashed #d0d5dd;border-radius:10px;padding:18px;text-align:center;color:#5d6470;font-size:.88rem}
+.call{background:#14161a;color:#fff;text-decoration:none;padding:7px 11px;border-radius:8px;font-size:.82rem;font-weight:700;display:inline-block}
+.em{border:1px dashed #d0d5dd;border-radius:10px;padding:16px;text-align:center;color:#5d6470;font-size:.88rem}
+.btn-row{margin-top:9px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .bk{display:none;border:1px solid #d0d5dd;background:#fff;color:#181a1f;padding:5px 9px;border-radius:8px;font-size:.78rem;cursor:pointer}
 footer{margin:14px auto 22px;padding:12px 14px;font-size:.84rem;color:#5d6470}
 footer a{color:#c8102e;font-weight:700;text-decoration:none}
@@ -92,6 +94,8 @@ GOODYEAR | 195/65R15
 GOODYEAR | 205/55R16
 GOODYEAR | 215/55R17
 GOODYEAR | 235/45R18
+GOODYEAR | 235/50R20 EV | | Seal Inside • مادة عازلة للبناشر
+GOODYEAR | 255/45R20 EV | | Seal Inside • مادة عازلة للبناشر
 TRAZANO | 175/70R14
 TRAZANO | 185/70R14
 TRAZANO | 185/65R14
@@ -114,7 +118,7 @@ APLUS | 215/55R17
 APLUS | 225/50R17
 `;
 
-const SL="/",WA="962796213274",MP="VdkrmCyhKP7YEkhY6";
+const SL="/",WA="962796213274",TEL_SHOW="0796213274",MP="VdkrmCyhKP7YEkhY6";
 document.getElementById("mp").href="https:"+SL+SL+"maps.app.goo.gl"+SL+MP;
 const wa=t=>"https:"+SL+SL+"wa.me"+SL+WA+"?text="+encodeURIComponent(t);
 const el=(g,c,x)=>{const n=document.createElement(g);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n;};
@@ -139,6 +143,21 @@ const VISIBLE_B=B.filter(b=>KEEP.has(b[0])||D.some(x=>x[0]===b[0].toUpperCase())
 let act=VISIBLE_B.length?VISIBLE_B[0][0]:"KUMHO TIRES";
 const bList=document.getElementById("bList"),pTitle=document.getElementById("pTitle"),pSub=document.getElementById("pSub"),sz=document.getElementById("sz"),q=document.getElementById("q");
 const nm=s=>String(s||"").toLowerCase().replace(/\s+/g,"");
+function appendContactNote(labelText){
+  const box=el("div","em");
+  box.appendChild(el("div","","لم تجد مقاسك ضمن هذه القائمة؟ تواصل معنا هاتفياً أو عبر واتساب، ونوفر لك طلبك أو نرشّح لك البديل الأنسب فوراً."));
+  const row=el("div","btn-row");
+  const callBtn=el("a","call","اتصل بنا: "+TEL_SHOW);
+  callBtn.href="tel:+"+WA;
+  const waBtn=el("a","wa","اطلب مقاسك عبر واتساب");
+  waBtn.target="_blank";
+  waBtn.rel="noopener";
+  waBtn.href=wa("مرحباً، لم أجد مقاسي ضمن قائمة "+labelText+" وأرغب بتوفيره");
+  row.appendChild(callBtn);
+  row.appendChild(waBtn);
+  box.appendChild(row);
+  sz.appendChild(box);
+}
 function drawB(){
   bList.textContent="";
   VISIBLE_B.forEach(b=>{
@@ -161,15 +180,6 @@ function drawS(){
   pSub.textContent=t?"البحث في جميع العلامات التجارية":"المنشأ: "+meta[1];
   const rows=D.filter(x=>t?nm(x.join(" ")).includes(t):x[0]===act.toUpperCase());
   sz.textContent="";
-  if(!rows.length){
-    const tg=t?q.value:meta[0];
-    const em=el("div","em");
-    em.appendChild(el("div","","تتوفر مقاسات "+tg+" أو يمكننا تأكيد التوفر فوراً."));
-    const w=el("div");w.style.marginTop="10px";
-    const a=el("a","wa","اسأل عن المقاس على واتساب");
-    a.target="_blank";a.rel="noopener";a.href=wa("مرحباً، أستفسر عن توفر وسعر إطارات: "+tg);
-    w.appendChild(a);em.appendChild(w);sz.appendChild(em);return;
-  }
   rows.forEach(x=>{
     const cd=el("div","cd"),lf=el("div"),rg=el("div","ca");
     lf.appendChild(el("div","cb",x[0]+(x[1]?" ("+x[1]+")":"")+(x[2]?" • "+x[2]:"")));
@@ -180,6 +190,7 @@ function drawS(){
     a.target="_blank";a.rel="noopener";a.href=wa("مرحباً، أستفسر عن سعر وتوفر "+x[0]+(x[1]?" ("+x[1]+")":"")+(x[2]?" "+x[2]:"")+" مقاس "+x[3]);
     rg.appendChild(a);cd.appendChild(lf);cd.appendChild(rg);sz.appendChild(cd);
   });
+  appendContactNote(t?q.value:meta[0]);
 }
 document.getElementById("bk").onclick=()=>document.getElementById("bBox").scrollIntoView({behavior:"smooth"});
 q.addEventListener("input",drawS);
