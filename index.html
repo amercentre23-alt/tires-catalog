@@ -61,10 +61,64 @@ footer a{color:#c8102e;font-weight:700;text-decoration:none}
 <div style="margin-top:6px"><a id="mp" target="_blank" rel="noopener">افتح الموقع على خرائط Google</a></div>
 </footer>
 <script>
+// أضف أو احذف أي سطر هنا بالشكل: البراند | المقاس | النقشة (اختياري) | ملاحظة (اختياري)
+const LIST = `
+KUMHO TIRES | 145R13 | | موديل 2026 • منشأ V
+KUMHO TIRES | 195/65 R15 | SOLUS TA21 | 91H
+KUMHO TIRES | 205/55 R16 | ECSTA PS71 EV | 91V • EV
+KUMHO TIRES | 205/55 R16 | SOLUS TA31 | 91H
+KUMHO TIRES | 225/50 ZR17 XL | ECSTA PS71 | 98Y
+KUMHO TIRES | 215/55 R17 | SOLUS TA31 | 94V
+KUMHO TIRES | 225/60 R17 | CRUGEN HP71 | 99H • دفع رباعي
+KUMHO TIRES | 225/45 R18 | ECSTA SPORT PS72 | 91Y • EV
+KUMHO TIRES | 235/45 R18 | Majesty 9 SOLUS TA91 | 94V
+KUMHO TIRES | 265/60R18 AT | | موديل 2026 • منشأ V
+KUMHO TIRES | 245/40 ZR19 XL | ECSTA PS71 | 98Y
+KUMHO TIRES | 245/40R19 | | موديل 2026 • منشأ K
+KUMHO TIRES | 235/50R19 | | موديل 2026 • منشأ K
+KUMHO TIRES | 235/55R19 | | موديل 2026 • منشأ K
+KUMHO TIRES | 235/55R20 | | موديل 2026 • منشأ K
+NEXEN | 500R12
+NEXEN | 215/55R17 EV
+ZETUM | 550R13 | | موديل 2026
+ZETUM | 185/65R14 | | موديل 2025
+ZETUM | 185R14 | | موديل 2024
+ZETUM | 195/R14 | | موديل 2026
+ZETUM | 185/65R15 | | موديل 2024
+ZETUM | 195/60R15 | | موديل 2024
+ZETUM | 195/65R15 | | موديل 2026
+ZETUM | 195/R15 | | موديل 2026
+GOODYEAR | 195/65R15
+GOODYEAR | 205/55R16
+GOODYEAR | 215/55R17
+GOODYEAR | 235/45R18
+TRAZANO | 175/70R14
+TRAZANO | 185/70R14
+TRAZANO | 185/65R14
+TRAZANO | 195R14
+TRAZANO | 195R15
+TRAZANO | 205/70R15 C
+TRAZANO | 235/60R16
+TRAZANO | 215/50R17
+TRAZANO | 225/50R17
+TRAZANO | 225/50R18
+MAXTREK | 175/70R13
+MAXTREK | 175/65R14
+MAXTREK | 195/65R15
+MAXTREK | 205/55R16
+APLUS | 185/65R14
+APLUS | 205/55R16
+APLUS | 205/60R16
+APLUS | 225/45R17
+APLUS | 215/55R17
+APLUS | 225/50R17
+`;
+
 const SL="/",WA="962796213274",MP="VdkrmCyhKP7YEkhY6";
 document.getElementById("mp").href="https:"+SL+SL+"maps.app.goo.gl"+SL+MP;
 const wa=t=>"https:"+SL+SL+"wa.me"+SL+WA+"?text="+encodeURIComponent(t);
 const el=(g,c,x)=>{const n=document.createElement(g);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n;};
+const KEEP=new Set(["إطارات صينية","إطارات شحن"]);
 const B=[
 ["KUMHO TIRES","كوري"],["MARSHAL","كوري"],["NEXEN","كوري"],["ZETUM","كوري"],
 ["MICHELIN","أوروبي"],["GOODYEAR","أوروبي"],["SAVA + FULDA","أوروبي"],
@@ -75,62 +129,20 @@ const B=[
 ["APLUS","فيتنامي"],["JK + APOLLO","هندي"],["IRIS","جزائري"],
 ["إطارات صينية","جميع القياسات"],["إطارات شحن","متعدد"]
 ];
-const D=[
-["KUMHO TIRES","كوري","","145R13","موديل 2026 • منشأ V"],
-["KUMHO TIRES","كوري","SOLUS TA21","195/65 R15","91H"],
-["KUMHO TIRES","كوري","ECSTA PS71 EV","205/55 R16","91V • EV"],
-["KUMHO TIRES","كوري","SOLUS TA31","205/55 R16","91H"],
-["KUMHO TIRES","كوري","ECSTA PS71","225/50 ZR17 XL","98Y"],
-["KUMHO TIRES","كوري","SOLUS TA31","215/55 R17","94V"],
-["KUMHO TIRES","كوري","CRUGEN HP71","225/60 R17","99H • دفع رباعي"],
-["KUMHO TIRES","كوري","ECSTA SPORT PS72","225/45 R18","91Y • EV"],
-["KUMHO TIRES","كوري","Majesty 9 SOLUS TA91","235/45 R18","94V"],
-["KUMHO TIRES","كوري","","265/60R18 AT","موديل 2026 • منشأ V"],
-["KUMHO TIRES","كوري","ECSTA PS71","245/40 ZR19 XL","98Y"],
-["KUMHO TIRES","كوري","","245/40R19","موديل 2026 • منشأ K"],
-["KUMHO TIRES","كوري","","235/50R19","موديل 2026 • منشأ K"],
-["KUMHO TIRES","كوري","","235/55R19","موديل 2026 • منشأ K"],
-["KUMHO TIRES","كوري","","235/55R20","موديل 2026 • منشأ K"],
-["ZETUM","كوري","","550R13","موديل 2026"],
-["ZETUM","كوري","","185/65R14","موديل 2025"],
-["ZETUM","كوري","","185R14","موديل 2024"],
-["ZETUM","كوري","","195/R14","موديل 2026"],
-["ZETUM","كوري","","185/65R15","موديل 2024"],
-["ZETUM","كوري","","195/60R15","موديل 2024"],
-["ZETUM","كوري","","195/65R15","موديل 2026"],
-["ZETUM","كوري","","195/R15","موديل 2026"],
-["GOODYEAR","أوروبي","","195/65R15",""],
-["GOODYEAR","أوروبي","","205/55R16",""],
-["GOODYEAR","أوروبي","","215/55R17",""],
-["GOODYEAR","أوروبي","","235/45R18",""],
-["TRAZANO","تايلندي","","175/70R14",""],
-["TRAZANO","تايلندي","","185/70R14",""],
-["TRAZANO","تايلندي","","185/65R14",""],
-["TRAZANO","تايلندي","","195R14",""],
-["TRAZANO","تايلندي","","195R15",""],
-["TRAZANO","تايلندي","","205/70R15 C",""],
-["TRAZANO","تايلندي","","235/60R16",""],
-["TRAZANO","تايلندي","","215/50R17",""],
-["TRAZANO","تايلندي","","225/50R17",""],
-["TRAZANO","تايلندي","","225/50R18",""],
-["MAXTREK","ماليزي","","175/70R13",""],
-["MAXTREK","ماليزي","","175/65R14",""],
-["MAXTREK","ماليزي","","195/65R15",""],
-["MAXTREK","ماليزي","","205/55R16",""],
-["APLUS","فيتنامي","","185/65R14",""],
-["APLUS","فيتنامي","","205/55R16",""],
-["APLUS","فيتنامي","","205/60R16",""],
-["APLUS","فيتنامي","","225/45R17",""],
-["APLUS","فيتنامي","","215/55R17",""],
-["APLUS","فيتنامي","","225/50R17",""]
-];
-let act="KUMHO TIRES";
+const OM={};B.forEach(b=>{OM[b[0].toUpperCase()]=b[1];});
+const D=LIST.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(line=>{
+  const p=line.split("|").map(v=>v.trim());
+  const br=(p[0]||"").toUpperCase();
+  return [br,OM[br]||"",p[2]||"",p[1]||"",p[3]||""];
+}).filter(x=>x[0]&&x[3]);
+const VISIBLE_B=B.filter(b=>KEEP.has(b[0])||D.some(x=>x[0]===b[0].toUpperCase()));
+let act=VISIBLE_B.length?VISIBLE_B[0][0]:"KUMHO TIRES";
 const bList=document.getElementById("bList"),pTitle=document.getElementById("pTitle"),pSub=document.getElementById("pSub"),sz=document.getElementById("sz"),q=document.getElementById("q");
 const nm=s=>String(s||"").toLowerCase().replace(/\s+/g,"");
 function drawB(){
   bList.textContent="";
-  B.forEach(b=>{
-    const cnt=D.filter(x=>x[0]===b[0]).length;
+  VISIBLE_B.forEach(b=>{
+    const cnt=D.filter(x=>x[0]===b[0].toUpperCase()).length;
     const bt=el("button","bb"+(b[0]===act?" on":""));
     bt.type="button";
     const info=el("span");
@@ -143,11 +155,11 @@ function drawB(){
   });
 }
 function drawS(){
-  const meta=B.find(b=>b[0]===act)||[act,""];
+  const meta=VISIBLE_B.find(b=>b[0]===act)||[act,""];
   const t=nm(q.value);
   pTitle.textContent=t?"نتائج البحث: "+q.value:meta[0];
   pSub.textContent=t?"البحث في جميع العلامات التجارية":"المنشأ: "+meta[1];
-  const rows=D.filter(x=>t?nm(x.join(" ")).includes(t):x[0]===act);
+  const rows=D.filter(x=>t?nm(x.join(" ")).includes(t):x[0]===act.toUpperCase());
   sz.textContent="";
   if(!rows.length){
     const tg=t?q.value:meta[0];
@@ -160,12 +172,12 @@ function drawS(){
   }
   rows.forEach(x=>{
     const cd=el("div","cd"),lf=el("div"),rg=el("div","ca");
-    lf.appendChild(el("div","cb",x[0]+" ("+x[1]+")"+(x[2]?" • "+x[2]:"")));
+    lf.appendChild(el("div","cb",x[0]+(x[1]?" ("+x[1]+")":"")+(x[2]?" • "+x[2]:"")));
     lf.appendChild(el("div","cs",x[3]));
     if(x[4])lf.appendChild(el("div","cm",x[4]));
     rg.appendChild(el("span","bg","متوفر"));
     const a=el("a","wa","اسأل عن السعر");
-    a.target="_blank";a.rel="noopener";a.href=wa("مرحباً، أستفسر عن سعر وتوفر "+x[0]+" ("+x[1]+")"+(x[2]?" "+x[2]:"")+" مقاس "+x[3]);
+    a.target="_blank";a.rel="noopener";a.href=wa("مرحباً، أستفسر عن سعر وتوفر "+x[0]+(x[1]?" ("+x[1]+")":"")+(x[2]?" "+x[2]:"")+" مقاس "+x[3]);
     rg.appendChild(a);cd.appendChild(lf);cd.appendChild(rg);sz.appendChild(cd);
   });
 }
