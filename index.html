@@ -6,139 +6,172 @@
 <title>مركز عامر الزيادة | كتالوج الإطارات</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Tahoma,Arial,sans-serif;background:#f6f7f9;color:#181a1f;line-height:1.5}
-header{background:#14161a;color:#fff;padding:18px 16px;border-bottom:4px solid #c8102e}
-.wrap{max-width:780px;margin:0 auto;padding:14px}
-header .wrap{padding:0}
+body{margin:0;font-family:system-ui,Tahoma,Arial,sans-serif;background:#f4f5f7;color:#181a1f;line-height:1.5}
+header{background:#14161a;color:#fff;padding:16px;border-bottom:4px solid #c8102e}
+.in,.layout,footer{max-width:1040px;margin:0 auto}
 h1{margin:0 0 4px;font-size:1.2rem}
-.sub{margin:0;color:#d0d5dd;font-size:.9rem}
-.q{width:100%;padding:12px 14px;font-size:1rem;border:1px solid #d0d5dd;border-radius:10px;background:#fff;margin-bottom:10px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
-.tab{border:1px solid #d0d5dd;background:#fff;color:#181a1f;padding:8px 12px;border-radius:999px;font-size:.85rem;white-space:nowrap;cursor:pointer}
-.tab.active{background:#c8102e;color:#fff;border-color:#c8102e;font-weight:700}
-.note{font-size:.86rem;color:#5d6470;margin:0 0 10px}
-.list{display:grid;gap:10px}
-.item{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.brand{font-size:.8rem;color:#c8102e;font-weight:700}
-.size{font-size:1.08rem;font-weight:700;direction:ltr;display:inline-block}
-.meta{font-size:.85rem;color:#5d6470}
-.act{display:flex;align-items:center;gap:8px}
-.badge{padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:600}
-.ok{background:#e8f7ee;color:#146c38}
-.req{background:#fff4e5;color:#9a5700}
-.wa{background:#1d9f53;color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:.85rem;font-weight:600;display:inline-block}
-.empty,footer{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:14px;font-size:.86rem;color:#5d6470}
-.empty{text-align:center;border-style:dashed}
-footer{margin-top:18px}
+.sub{margin:0;color:#d0d5dd;font-size:.88rem}
+.layout{margin:14px auto;padding:0 12px;display:grid;grid-template-columns:260px 1fr;gap:14px;align-items:start}
+.side,.panel,footer{background:#fff;border:1px solid #e4e7ec;border-radius:12px}
+.side{overflow:hidden}
+.st{background:#1d2026;color:#fff;padding:11px 14px;font-weight:700;font-size:.94rem}
+.bl{display:flex;flex-direction:column}
+.bb{width:100%;border:0;border-bottom:1px solid #eef0f4;background:#fff;color:#181a1f;padding:10px 13px;text-align:right;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font-size:.88rem}
+.bb:last-child{border-bottom:0}
+.bb.on{background:#c8102e;color:#fff;font-weight:700}
+.bo{font-size:.74rem;color:#667085;display:block}
+.bb.on .bo{color:#ffe4e8}
+.bc{background:#f2f4f7;color:#344054;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:700}
+.bb.on .bc{background:rgba(255,255,255,.22);color:#fff}
+.panel{padding:14px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #eef0f4}
+.pt{margin:0;font-size:1.08rem}
+.ps{margin:2px 0 0;color:#667085;font-size:.84rem}
+.q{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid #d0d5dd;border-radius:10px;margin-bottom:10px}
+.sz{display:grid;gap:9px}
+.cd{border:1px solid #e4e7ec;border-radius:10px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cb{font-size:.78rem;color:#c8102e;font-weight:700}
+.cs{font-size:1.08rem;font-weight:800;direction:ltr;display:inline-block}
+.cm{font-size:.82rem;color:#5d6470}
+.ca{display:flex;align-items:center;gap:8px}
+.bg{background:#e8f7ee;color:#146c38;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:700}
+.wa{background:#1d9f53;color:#fff;text-decoration:none;padding:7px 11px;border-radius:8px;font-size:.82rem;font-weight:700;display:inline-block}
+.em{border:1px dashed #d0d5dd;border-radius:10px;padding:18px;text-align:center;color:#5d6470;font-size:.88rem}
+.bk{display:none;border:1px solid #d0d5dd;background:#fff;color:#181a1f;padding:5px 9px;border-radius:8px;font-size:.78rem;cursor:pointer}
+footer{margin:14px auto 22px;padding:12px 14px;font-size:.84rem;color:#5d6470}
 footer a{color:#c8102e;font-weight:700;text-decoration:none}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.bk{display:inline-block}footer{margin:14px 12px 22px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header><div class="in">
 <h1>مركز عامر الزيادة للإطارات والجنطات والزيوت</h1>
 <p class="sub">الوكيل المعتمد لإطارات كومهو الكورية (KUMHO TIRES) في محافظة الزرقاء – شارع المصفاة، بجانب الفوريكي للسيراميك</p>
 </div></header>
-<main class="wrap">
-<input id="q" class="q" type="search" placeholder="ابحث بالمقاس (مثل 205/55) أو الماركة أو بلد المنشأ...">
-<div id="tabs" class="tabs"></div>
-<p id="note" class="note"></p>
-<div id="list" class="list"></div>
+<main class="layout">
+<aside class="side" id="bBox"><div class="st">العلامات التجارية</div><div id="bList" class="bl"></div></aside>
+<section class="panel" id="sBox">
+<div class="ph"><div><h2 id="pTitle" class="pt">KUMHO TIRES</h2><p id="pSub" class="ps"></p></div><button type="button" class="bk" id="bk">العلامات التجارية ↑</button></div>
+<input id="q" class="q" type="search" placeholder="ابحث بالمقاس (مثال: 205/55 أو R18)...">
+<div id="sz" class="sz"></div>
+</section>
+</main>
 <footer>
 <div>البيع وفق نظام الفوترة الوطني • توثيق المشتريات عبر كرت الصيانة الإلكتروني «كارسير» • تعبئة هواء النيتروجين (المركز الوحيد في الزرقاء).</div>
-<div style="margin-top:6px"><a id="mapLink" target="_blank" rel="noopener">افتح الموقع على خرائط Google</a></div>
+<div style="margin-top:6px"><a id="mp" target="_blank" rel="noopener">افتح الموقع على خرائط Google</a></div>
 </footer>
-</main>
 <script>
-const CSV="";
-const WA_NUM="962796213274";
-const MAP_ID="VdkrmCyhKP7YEkhY6";
-document.getElementById("mapLink").href="https://"+"maps.app.goo.gl/"+MAP_ID;
-function waUrl(msg){
-  return "https://"+"wa.me/"+WA_NUM+"?text="+encodeURIComponent(msg);
-}
-const BRANDS=[
-["الكل","الكل",""],
-["KUMHO TIRES","KUMHO TIRES (كوري)","كوري"],
-["MARSHAL","MARSHAL (كوري)","كوري"],
-["NEXEN","NEXEN (كوري)","كوري"],
-["ZETUM","Zetum (كوري)","كوري"],
-["MICHELIN","MICHELIN (أوروبي)","أوروبي"],
-["GOODYEAR","GOODYEAR (أوروبي)","أوروبي"],
-["SAVA + FULDA","SAVA + FULDA (أوروبي)","أوروبي"],
-["DUNLOP","Dunlop (ياباني)","ياباني"],
-["TOYO","TOYO (ياباني)","ياباني"],
-["YOKOHAMA","Yokohama (ياباني)","ياباني"],
-["ARMSTRONG","ARMSTRONG (تايلندي)","تايلندي"],
-["ATLANDER","ATLANDER (تايلندي)","تايلندي"],
-["LANDSPIDER","Landspider (تايلندي)","تايلندي"],
-["LINGLONG","LINGLONG (تايلندي)","تايلندي"],
-["NEOTERRA","NEOTERRA (تايلندي)","تايلندي"],
-["TRAZANO","TRAZANO (تايلندي)","تايلندي"],
-["ACCELERA","Accelera (إندونيسي)","إندونيسي"],
-["DELIUM","DELIUM (إندونيسي)","إندونيسي"],
-["MAXTREK","MAXTREK (ماليزي)","ماليزي"],
-["APLUS","APLUS (فيتنامي)","فيتنامي"],
-["JK + APOLLO","JK + APOLLO (هندي)","هندي"],
-["IRIS","IRIS (جزائري)","جزائري"],
-["إطارات صينية","إطارات صينية (جميع القياسات)","صيني"],
-["إطارات شحن","إطارات شحن","متعدد"]
+const SL="/",WA="962796213274",MP="VdkrmCyhKP7YEkhY6";
+document.getElementById("mp").href="https:"+SL+SL+"maps.app.goo.gl"+SL+MP;
+const wa=t=>"https:"+SL+SL+"wa.me"+SL+WA+"?text="+encodeURIComponent(t);
+const el=(g,c,x)=>{const n=document.createElement(g);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n;};
+const B=[
+["KUMHO TIRES","كوري"],["MARSHAL","كوري"],["NEXEN","كوري"],["ZETUM","كوري"],
+["MICHELIN","أوروبي"],["GOODYEAR","أوروبي"],["SAVA + FULDA","أوروبي"],
+["DUNLOP","ياباني"],["TOYO","ياباني"],["YOKOHAMA","ياباني"],
+["ARMSTRONG","تايلندي"],["ATLANDER","تايلندي"],["LANDSPIDER","تايلندي"],
+["LINGLONG","تايلندي"],["NEOTERRA","تايلندي"],["TRAZANO","تايلندي"],
+["ACCELERA","إندونيسي"],["DELIUM","إندونيسي"],["MAXTREK","ماليزي"],
+["APLUS","فيتنامي"],["JK + APOLLO","هندي"],["IRIS","جزائري"],
+["إطارات صينية","جميع القياسات"],["إطارات شحن","متعدد"]
 ];
-const OM=Object.fromEntries(BRANDS.map(b=>[b[0].toUpperCase(),b[2]]));
-let items=[
-{brand:"KUMHO TIRES",origin:"كوري",pattern:"ECSTA PS71",size:"245/40 ZR19 XL",vehicle:"98Y",status:"متوفر"},
-{brand:"KUMHO TIRES",origin:"كوري",pattern:"ECSTA SPORT PS72",size:"225/45 R18",vehicle:"91Y • EV",status:"متوفر"},
-{brand:"KUMHO TIRES",origin:"كوري",pattern:"Majesty 9 SOLUS TA91",size:"235/45 R18",vehicle:"94V",status:"متوفر"},
-{brand:"KUMHO TIRES",origin:"كوري",pattern:"ECSTA PS71",size:"225/50 ZR17 XL",vehicle:"98Y",status:"متوفر"},
-{brand:"KUMHO TIRES",origin:"كوري",pattern:"SOLUS TA31",size:"215/55 R17",vehicle:"94V",status:"متوفر"},
-{brand:"KUMHO TIRES",origin:"كوري",pattern:"CRUGEN HP71",size:"225/60 R17",vehicle:"99H • دفع رباعي",status:"متوفر"},
-{brand:"KUMHO TIRES",origin:"كوري",pattern:"ECSTA PS71 EV",size:"205/55 R16",vehicle:"91V • EV",status:"متوفر"},
-{brand:"KUMHO TIRES",origin:"كوري",pattern:"SOLUS TA31",size:"205/55 R16",vehicle:"91H",status:"متوفر"},
-{brand:"KUMHO TIRES",origin:"كوري",pattern:"SOLUS TA21",size:"195/65 R15",vehicle:"91H",status:"متوفر"},
-{brand:"GOODYEAR",origin:"أوروبي",pattern:"EfficientGrip Performance",size:"215/55 R17",vehicle:"94V",status:"متوفر"}
+const D=[
+["KUMHO TIRES","كوري","","145R13","موديل 2026 • منشأ V"],
+["KUMHO TIRES","كوري","SOLUS TA21","195/65 R15","91H"],
+["KUMHO TIRES","كوري","ECSTA PS71 EV","205/55 R16","91V • EV"],
+["KUMHO TIRES","كوري","SOLUS TA31","205/55 R16","91H"],
+["KUMHO TIRES","كوري","ECSTA PS71","225/50 ZR17 XL","98Y"],
+["KUMHO TIRES","كوري","SOLUS TA31","215/55 R17","94V"],
+["KUMHO TIRES","كوري","CRUGEN HP71","225/60 R17","99H • دفع رباعي"],
+["KUMHO TIRES","كوري","ECSTA SPORT PS72","225/45 R18","91Y • EV"],
+["KUMHO TIRES","كوري","Majesty 9 SOLUS TA91","235/45 R18","94V"],
+["KUMHO TIRES","كوري","","265/60R18 AT","موديل 2026 • منشأ V"],
+["KUMHO TIRES","كوري","ECSTA PS71","245/40 ZR19 XL","98Y"],
+["KUMHO TIRES","كوري","","245/40R19","موديل 2026 • منشأ K"],
+["KUMHO TIRES","كوري","","235/50R19","موديل 2026 • منشأ K"],
+["KUMHO TIRES","كوري","","235/55R19","موديل 2026 • منشأ K"],
+["KUMHO TIRES","كوري","","235/55R20","موديل 2026 • منشأ K"],
+["ZETUM","كوري","","550R13","موديل 2026"],
+["ZETUM","كوري","","185/65R14","موديل 2025"],
+["ZETUM","كوري","","185R14","موديل 2024"],
+["ZETUM","كوري","","195/R14","موديل 2026"],
+["ZETUM","كوري","","185/65R15","موديل 2024"],
+["ZETUM","كوري","","195/60R15","موديل 2024"],
+["ZETUM","كوري","","195/65R15","موديل 2026"],
+["ZETUM","كوري","","195/R15","موديل 2026"],
+["GOODYEAR","أوروبي","","195/65R15",""],
+["GOODYEAR","أوروبي","","205/55R16",""],
+["GOODYEAR","أوروبي","","215/55R17",""],
+["GOODYEAR","أوروبي","","235/45R18",""],
+["TRAZANO","تايلندي","","175/70R14",""],
+["TRAZANO","تايلندي","","185/70R14",""],
+["TRAZANO","تايلندي","","185/65R14",""],
+["TRAZANO","تايلندي","","195R14",""],
+["TRAZANO","تايلندي","","195R15",""],
+["TRAZANO","تايلندي","","205/70R15 C",""],
+["TRAZANO","تايلندي","","235/60R16",""],
+["TRAZANO","تايلندي","","215/50R17",""],
+["TRAZANO","تايلندي","","225/50R17",""],
+["TRAZANO","تايلندي","","225/50R18",""],
+["MAXTREK","ماليزي","","175/70R13",""],
+["MAXTREK","ماليزي","","175/65R14",""],
+["MAXTREK","ماليزي","","195/65R15",""],
+["MAXTREK","ماليزي","","205/55R16",""],
+["APLUS","فيتنامي","","185/65R14",""],
+["APLUS","فيتنامي","","205/55R16",""],
+["APLUS","فيتنامي","","205/60R16",""],
+["APLUS","فيتنامي","","225/45R17",""],
+["APLUS","فيتنامي","","215/55R17",""],
+["APLUS","فيتنامي","","225/50R17",""]
 ];
-let cur="الكل";
-const tabs=document.getElementById("tabs"),list=document.getElementById("list"),note=document.getElementById("note"),q=document.getElementById("q");
-const norm=s=>String(s||"").toLowerCase().replace(/\s+/g,"");
-function drawTabs(){
-tabs.innerHTML="";
-BRANDS.forEach(b=>{
-const btn=document.createElement("button");
-btn.className="tab"+(b[0]===cur?" active":"");
-btn.textContent=b[1];
-btn.onclick=()=>{cur=b[0];drawTabs();drawList();};
-tabs.appendChild(btn);
-});
+let act="KUMHO TIRES";
+const bList=document.getElementById("bList"),pTitle=document.getElementById("pTitle"),pSub=document.getElementById("pSub"),sz=document.getElementById("sz"),q=document.getElementById("q");
+const nm=s=>String(s||"").toLowerCase().replace(/\s+/g,"");
+function drawB(){
+  bList.textContent="";
+  B.forEach(b=>{
+    const cnt=D.filter(x=>x[0]===b[0]).length;
+    const bt=el("button","bb"+(b[0]===act?" on":""));
+    bt.type="button";
+    const info=el("span");
+    info.appendChild(el("span","",b[0]));
+    info.appendChild(el("span","bo",b[1]));
+    bt.appendChild(info);
+    bt.appendChild(el("span","bc",String(cnt)));
+    bt.onclick=()=>{act=b[0];q.value="";drawB();drawS();if(window.innerWidth<=760)document.getElementById("sBox").scrollIntoView({behavior:"smooth"});};
+    bList.appendChild(bt);
+  });
 }
-function drawList(){
-const meta=BRANDS.find(b=>b[0]===cur);
-note.textContent=meta&&meta[0]!=="الكل"&&meta[2]?"القسم: "+meta[0]+" — المنشأ: "+meta[2]:"";
-const s=norm(q.value);
-const out=items.filter(x=>(cur==="الكل"||x.brand.toUpperCase()===cur.toUpperCase())&&(!s||norm(x.brand+x.origin+x.pattern+x.size+x.vehicle).includes(s)));
-if(!out.length){
-const t=q.value||(meta?meta[1]:cur);
-const href=waUrl("مرحباً، أستفسر عن توفر وسعر إطارات: "+t);
-list.innerHTML='<div class="empty"><div>تتوفر لدينا مقاسات '+t+' أو يمكننا تأكيد التوفر وتوفيرها لك فوراً.</div><div style="margin-top:10px"><a class="wa" target="_blank" rel="noopener" href="'+href+'">اسأل عن المقاس على واتساب</a></div></div>';
-return;
+function drawS(){
+  const meta=B.find(b=>b[0]===act)||[act,""];
+  const t=nm(q.value);
+  pTitle.textContent=t?"نتائج البحث: "+q.value:meta[0];
+  pSub.textContent=t?"البحث في جميع العلامات التجارية":"المنشأ: "+meta[1];
+  const rows=D.filter(x=>t?nm(x.join(" ")).includes(t):x[0]===act);
+  sz.textContent="";
+  if(!rows.length){
+    const tg=t?q.value:meta[0];
+    const em=el("div","em");
+    em.appendChild(el("div","","تتوفر مقاسات "+tg+" أو يمكننا تأكيد التوفر فوراً."));
+    const w=el("div");w.style.marginTop="10px";
+    const a=el("a","wa","اسأل عن المقاس على واتساب");
+    a.target="_blank";a.rel="noopener";a.href=wa("مرحباً، أستفسر عن توفر وسعر إطارات: "+tg);
+    w.appendChild(a);em.appendChild(w);sz.appendChild(em);return;
+  }
+  rows.forEach(x=>{
+    const cd=el("div","cd"),lf=el("div"),rg=el("div","ca");
+    lf.appendChild(el("div","cb",x[0]+" ("+x[1]+")"+(x[2]?" • "+x[2]:"")));
+    lf.appendChild(el("div","cs",x[3]));
+    if(x[4])lf.appendChild(el("div","cm",x[4]));
+    rg.appendChild(el("span","bg","متوفر"));
+    const a=el("a","wa","اسأل عن السعر");
+    a.target="_blank";a.rel="noopener";a.href=wa("مرحباً، أستفسر عن سعر وتوفر "+x[0]+" ("+x[1]+")"+(x[2]?" "+x[2]:"")+" مقاس "+x[3]);
+    rg.appendChild(a);cd.appendChild(lf);cd.appendChild(rg);sz.appendChild(cd);
+  });
 }
-list.innerHTML=out.map(x=>{
-const ok=x.status.includes("متوفر")&&!x.status.includes("طلب");
-const o=x.origin?" ("+x.origin+")":"";
-const href=waUrl("مرحباً، أستفسر عن سعر وتوفر "+x.brand+o+" "+x.pattern+" مقاس "+x.size);
-return '<div class="item"><div><div class="brand">'+x.brand+o+(x.pattern?" • "+x.pattern:"")+'</div><div class="size">'+x.size+'</div>'+(x.vehicle?'<div class="meta">'+x.vehicle+'</div>':"")+'</div><div class="act"><span class="badge '+(ok?"ok":"req")+'">'+x.status+'</span><a class="wa" target="_blank" rel="noopener" href="'+href+'">اسأل عن السعر</a></div></div>';
-}).join("");
-}
-if(CSV){
-fetch(CSV).then(r=>r.text()).then(t=>{
-const rows=t.split(/\r?\n/).filter(Boolean).map(l=>l.split(",").map(c=>c.replace(/^"|"$/g,"").trim()));
-if(rows.length>1){
-const h=rows[0].map(v=>v.toLowerCase()),i=n=>h.indexOf(n);
-const p=rows.slice(1).map(r=>{const b=r[i("brand")]||"";return{brand:b,origin:(i("origin")>=0?r[i("origin")]:"")||OM[b.toUpperCase()]||"",pattern:r[i("pattern")]||"",size:r[i("size")]||"",vehicle:r[i("vehicle")]||"",status:r[i("status")]||"متوفر"};}).filter(x=>x.brand&&x.size);
-if(p.length){items=p;drawTabs();drawList();}
-}
-}).catch(()=>{});
-}
-q.addEventListener("input",drawList);
-drawTabs();drawList();
+document.getElementById("bk").onclick=()=>document.getElementById("bBox").scrollIntoView({behavior:"smooth"});
+q.addEventListener("input",drawS);
+drawB();drawS();
 </script>
 </body>
 </html>
